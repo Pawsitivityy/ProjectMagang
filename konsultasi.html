@@ -3,12 +3,219 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Konsultasi | PUSPAGA Kota</title>
-  <meta name="description" content="Layanan konsultasi keluarga dan pengasuhan PUSPAGA Kota Palembang. Ajukan konsultasi secara gratis melalui Formulir Online Google Form.">
+  <title>Layanan Konsultasi &amp; Pengasuhan | PUSPAGA BAHAGIA Kota Palembang</title>
+  <meta name="description" content="Layanan konsultasi keluarga, pengasuhan anak, dan edukasi keharmonisan rumah tangga dari PUSPAGA BAHAGIA Kota Palembang. Gratis, aman, dan profesional.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23198C8C'/><text x='16' y='22' text-anchor='middle' font-size='14' font-weight='800' fill='white' font-family='Arial'>P</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animation.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Custom Styling untuk Halaman Konsultasi Premium */
+    .konsultasi-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, #167070 100%);
+      color: white;
+      padding: clamp(60px, 8vw, 100px) 0 clamp(50px, 6vw, 80px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .konsultasi-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .konsultasi-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(246, 167, 92, 0.15) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #FFFFFF;
+      margin-bottom: var(--space-sm);
+    }
+    .hero-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: var(--space-lg);
+    }
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Category Cards Grid */
+    .service-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(36, 52, 52, 0.05);
+      border: 1px solid var(--color-border);
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(25, 140, 140, 0.12);
+      border-color: var(--color-primary-light);
+    }
+    .service-card-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+    .service-card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .service-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+    .service-card p {
+      font-size: 15px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Step Cards */
+    .step-number-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(25, 140, 140, 0.25);
+      flex-shrink: 0;
+    }
+    .step-card-box {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .step-card-box:hover {
+      box-shadow: 0 8px 24px rgba(36, 52, 52, 0.08);
+      border-color: var(--color-primary);
+    }
+
+    /* Callout Card */
+    .consultation-cta-box {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F2F9F9 100%);
+      border: 2px solid var(--color-primary-light);
+      border-radius: 24px;
+      padding: clamp(32px, 5vw, 48px);
+      box-shadow: 0 8px 30px rgba(25, 140, 140, 0.08);
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Alur Flow Cards */
+    .flow-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .flow-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid var(--color-border);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .flow-card:hover {
+      box-shadow: 0 6px 20px rgba(25, 140, 140, 0.08);
+      transform: translateY(-3px);
+    }
+    .flow-card-step {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--color-primary);
+      background: var(--color-primary-light);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* Privacy Banner */
+    .privacy-card-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4FAF9 100%);
+      border: 1px solid var(--color-border);
+      border-left: 6px solid var(--color-primary);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
 
@@ -17,215 +224,384 @@
 
   <main id="main-content">
     
-    <!-- PAGE HERO -->
-    <section class="page-hero" style="background:var(--color-bg);padding:var(--space-xxl) 0;text-align:center;">
+    <!-- ================================================
+         HERO SECTION (KONSULTASI)
+         ================================================ -->
+    <section class="konsultasi-hero">
       <div class="container">
-        <h1 class="page-title animate-fadein" style="font-size:36px;color:var(--color-text);margin-bottom:var(--space-sm);">Ajukan Konsultasi</h1>
-        <p class="page-desc animate-fadein" style="font-size:18px;color:var(--color-text-secondary);max-width:600px;margin:0 auto;">
-          Dapatkan layanan konsultasi dengan tenaga profesional PUSPAGA untuk berbagai permasalahan keluarga secara gratis dan terjaga privasinya.
+        <!-- Breadcrumb -->
+        <div style="font-size: 14px; opacity: 0.85; margin-bottom: 16px;">
+          <a href="index.html" style="color: white; text-decoration: none;">Beranda</a> &gt; <span>Ajukan Konsultasi</span>
+        </div>
+        
+        <!-- Tag Pill -->
+        <div class="hero-badge-pill">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          Ruang Aman &amp; Kerahasiaan Terjamin
+        </div>
+
+        <h1 style="font-size: clamp(30px, 4.5vw, 46px); font-weight: 800; color: #fff; margin-bottom: 16px; line-height: 1.25;">
+          Layanan Konsultasi &amp; <span style="color: var(--color-accent);">Pengasuhan Keluarga</span>
+        </h1>
+        
+        <p style="font-size: clamp(16px, 2vw, 19px); color: rgba(255, 255, 255, 0.92); max-width: 720px; margin: 0 auto; line-height: 1.65;">
+          Dapatkan pendampingan profesional dari psikolog dan konselor PUSPAGA BAHAGIA Kota Palembang untuk berbagai masalah keluarga secara <strong>100% gratis</strong>.
         </p>
+
+        <!-- Feature Badges -->
+        <div class="hero-badges-row">
+          <div class="hero-badge-item">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Tanpa Biaya (Gratis)
+          </div>
+          <div class="hero-badge-item">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Kerahasiaan Terjaga
+          </div>
+          <div class="hero-badge-item">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            Tenaga Ahli Berpengalaman
+          </div>
+          <div class="hero-badge-item">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Tatap Muka / Online
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION CARA MENGAJUKAN KONSULTASI -->
-    <section class="section" style="padding-top:0;">
+    <!-- ================================================
+         BIDANG / TOPOLOGY LAYANAN KONSULTASI
+         ================================================ -->
+    <section class="section">
       <div class="container">
-
-        <!-- Intro -->
-        <div style="text-align:center;max-width:680px;margin:0 auto var(--space-xl);">
-          <div class="section-tag" style="display:inline-flex;margin-bottom:var(--space-sm)">
-            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            &nbsp;Cara Mengajukan
-          </div>
-          <h2 class="section-title">Tiga Langkah <span>Mudah</span></h2>
-          <p style="color:var(--color-text-secondary);font-size:17px;line-height:1.7;">Layanan konsultasi PUSPAGA sepenuhnya <strong>gratis</strong>. Cukup isi formulir online dan petugas akan menghubungi Anda.</p>
+        <div class="section-header text-center">
+          <div class="section-tag">Bidang Pelayanan</div>
+          <h2 class="section-title">Topik Layanan <span>Konsultasi</span></h2>
+          <p class="section-desc">Tim psikolog dan konselor PUSPAGA siap mendampingi Anda di berbagai aspek kehidupan keluarga.</p>
         </div>
 
-        <!-- 3 Langkah -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-md);margin-bottom:var(--space-xl)">
+        <div class="grid-3" style="margin-bottom: 20px;">
+          
+          <!-- Bidang 1 -->
+          <div class="service-card animate-fadein-left">
+            <div class="service-card-tag">Keharmonisan</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <h3>Konseling Keharmonisan Keluarga</h3>
+            <p>Pendampingan terkait komunikasi pasangan, manajemen hambatan komunikasi, dan memperkuat hubungan keluarga yang harmonis.</p>
+          </div>
+
+          <!-- Bidang 2 -->
+          <div class="service-card animate-fadein">
+            <div class="service-card-tag">Pengasuhan</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            </div>
+            <h3>Konsultasi Pola Asuh (Parenting)</h3>
+            <p>Edukasi penerapan pola pengasuhan positif, memahami emosi anak, komunikasi efektif dengan remaja, serta mengatasi perbedaan gaya mengasuh.</p>
+          </div>
+
+          <!-- Bidang 3 -->
+          <div class="service-card animate-fadein-right">
+            <div class="service-card-tag">Kesehatan Mental</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <h3>Tumbuh Kembang &amp; Perkembangan Anak</h3>
+            <p>Konsultasi seputar perilaku anak, kecemasan, tantrum, kendala kedisiplinan, perundungan (bullying), serta masalah motivasi belajar.</p>
+          </div>
+
+          <!-- Bidang 4 -->
+          <div class="service-card animate-fadein-left">
+            <div class="service-card-tag">Pranikah</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3>Bimbingan &amp; Edukasi Pranikah</h3>
+            <p>Pembekalan kesiapan mental, psikologis, pengelolaan peran, dan pondasi komunikasi sehat bagi calon pasangan yang akan menikah.</p>
+          </div>
+
+          <!-- Bidang 5 -->
+          <div class="service-card animate-fadein">
+            <div class="service-card-tag">Hak Anak</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3>Perlindungan &amp; Hak Anak</h3>
+            <p>Konsultasi pemenuhan hak tumbuh kembang anak, pencegahan tindak kekerasan, serta rujukan layanan perlindungan bagi anak dan keluarga.</p>
+          </div>
+
+          <!-- Bidang 6 -->
+          <div class="service-card animate-fadein-right">
+            <div class="service-card-tag">Khusus</div>
+            <div class="service-card-icon">
+              <svg width="26" height="26" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <h3>Konseling Kebutuhan Spesifik</h3>
+            <p>Layanan konsultasi awal untuk topik khusus keluarga lainnya yang membutuhkan saran profesional dari tim konselor PUSPAGA.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CARA MENGAJUKAN KONSULTASI (3 LANGKAH)
+         ================================================ -->
+    <section class="section" style="background-color: var(--color-bg-alt); padding: var(--space-2xl) 0;">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <div class="section-tag">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            &nbsp;Proses Mudah
+          </div>
+          <h2 class="section-title">Tiga Langkah <span>Pendaftaran</span></h2>
+          <p class="section-desc">Cukup 3 langkah sederhana untuk mendapatkan jadwal sesi konsultasi secara gratis.</p>
+        </div>
+
+        <!-- 3 Langkah Grid -->
+        <div class="grid-3" style="margin-bottom: var(--space-xl);">
 
           <!-- Langkah 1 -->
-          <div class="card animate-fadein-left" style="border-left:4px solid var(--color-primary);padding:var(--space-lg)">
-            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)">
-              <div style="width:40px;height:40px;background:var(--color-primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">1</div>
-              <h3 style="font-size:18px;margin:0">Buka Formulir Online</h3>
+          <div class="step-card-box animate-fadein-left">
+            <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 16px;">
+              <div class="step-number-badge">01</div>
+              <h3 style="font-size: 19px; margin:0; font-weight:700;">Isi Formulir Online</h3>
             </div>
-            <p style="color:var(--color-text-secondary);font-size:15px;line-height:1.65;margin-bottom:var(--space-sm)">
-              Klik tombol <strong>"Isi Formulir Konsultasi"</strong> di bawah. Formulir akan terbuka di tab baru melalui Google Form — gratis, aman, dan dapat diisi kapan saja selama 24 jam.
+            <p style="color:var(--color-text-secondary); font-size:15px; line-height:1.65; margin-bottom: 16px;">
+              Buka formulir online melalui Google Form PUSPAGA. Isi identitas dasar dan gambaran umum topik yang ingin Anda konsultasikan.
             </p>
-            <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-primary);font-weight:600">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              Tersedia 24 jam sehari, 7 hari seminggu
+            <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-primary); font-weight:600;">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Pengisian cepat (hanya 2-3 menit)
             </div>
           </div>
 
           <!-- Langkah 2 -->
-          <div class="card animate-fadein" style="border-left:4px solid var(--color-primary);padding:var(--space-lg)">
-            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)">
-              <div style="width:40px;height:40px;background:var(--color-primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">2</div>
-              <h3 style="font-size:18px;margin:0">Isi Data &amp; Topik</h3>
+          <div class="step-card-box animate-fadein">
+            <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 16px;">
+              <div class="step-number-badge">02</div>
+              <h3 style="font-size: 19px; margin:0; font-weight:700;">Konfirmasi Petugas</h3>
             </div>
-            <p style="color:var(--color-text-secondary);font-size:15px;line-height:1.65;margin-bottom:var(--space-sm)">
-              Lengkapi formulir dengan <strong>nama</strong>, <strong>nomor yang dapat dihubungi</strong>, dan <strong>deskripsi singkat topik</strong> yang ingin dikonsultasikan. Tidak perlu menceritakan hal sensitif secara rinci di tahap ini.
+            <p style="color:var(--color-text-secondary); font-size:15px; line-height:1.65; margin-bottom: 16px;">
+              Petugas PUSPAGA akan meninjau pengajuan Anda dan menghubungi kontak Anda dalam 1–2 hari kerja untuk mencocokkan jadwal.
             </p>
-            <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-primary);font-weight:600">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              Seluruh data dijaga kerahasiaannya
+            <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-primary); font-weight:600;">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              Respon Senin–Jumat, 08.00–16.00 WIB
             </div>
           </div>
 
           <!-- Langkah 3 -->
-          <div class="card animate-fadein-right" style="border-left:4px solid var(--color-primary);padding:var(--space-lg)">
-            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)">
-              <div style="width:40px;height:40px;background:var(--color-primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0">3</div>
-              <h3 style="font-size:18px;margin:0">Tunggu Konfirmasi</h3>
+          <div class="step-card-box animate-fadein-right">
+            <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 16px;">
+              <div class="step-number-badge">03</div>
+              <h3 style="font-size: 19px; margin:0; font-weight:700;">Sesi Konseling</h3>
             </div>
-            <p style="color:var(--color-text-secondary);font-size:15px;line-height:1.65;margin-bottom:var(--space-sm)">
-              Setelah formulir dikirim, petugas PUSPAGA akan meninjau kebutuhan Anda dan <strong>menghubungi melalui nomor yang dicantumkan</strong> dalam 1–2 hari kerja untuk penjadwalan sesi konsultasi.
+            <p style="color:var(--color-text-secondary); font-size:15px; line-height:1.65; margin-bottom: 16px;">
+              Ikuti sesi konsultasi bersama konselor/psikolog profesional sesuai metode yang disepakati (daring atau tatap muka langsung).
             </p>
-            <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-primary);font-weight:600">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-              Respons Senin–Jumat, 08.00–16.00 WIB
+            <div style="display:flex; align-items:center; gap:6px; font-size:13px; color:var(--color-primary); font-weight:600;">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              100% Rahasia &amp; Nyaman
             </div>
           </div>
 
         </div>
 
-        <!-- Tombol utama -->
-        <div style="text-align:center">
-          <a href="https://forms.gle/gKjrG2mGw78oDSBo9" class="btn btn-primary btn-lg" target="_blank"
-            rel="noopener noreferrer" id="formConsultBtnKonsultasi"
-            aria-label="Isi formulir konsultasi PUSPAGA via Google Form">
-            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <!-- High-Impact CTA Box for Form Link -->
+        <div class="consultation-cta-box animate-fadein">
+          <div class="section-tag" style="margin-bottom: 12px;">Pendaftaran Online</div>
+          <h3 style="font-size: clamp(22px, 3vw, 28px); font-weight: 800; color: var(--color-text); margin-bottom: 12px;">
+            Siap Mengajukan Konsultasi?
+          </h3>
+          <p style="color: var(--color-text-secondary); font-size: 16px; max-width: 620px; margin: 0 auto 24px; line-height: 1.65;">
+            Klik tombol di bawah ini untuk mengisi formulir pendaftaran konsultasi melalui Google Form resmi PUSPAGA BAHAGIA Kota Palembang.
+          </p>
+          
+          <a href="https://forms.gle/2hRym3JY3AKgmgMZ9" 
+             class="btn btn-primary btn-lg btn-full-mobile" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             id="formConsultBtnKonsultasi"
+             aria-label="Isi formulir konsultasi PUSPAGA via Google Form"
+             style="font-size: 17px; box-shadow: 0 8px 24px rgba(25, 140, 140, 0.25);">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" style="margin-right: 8px;">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6" />
             </svg>
-            Isi Formulir Konsultasi Sekarang
+            Isi Formulir Pendaftaran Konsultasi
           </a>
-          <p style="margin-top:var(--space-sm);color:var(--color-text-secondary);font-size:13px;">
-            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:inline;vertical-align:middle;color:var(--color-primary)" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+
+          <div style="margin-top: 16px; font-size: 13px; color: var(--color-text-secondary); display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="color:var(--color-primary); flex-shrink:0;">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
-            Layanan 100% gratis. Pastikan nomor yang dicantumkan aktif agar petugas dapat menghubungi Anda.
-          </p>
+            Formulir dibuka di tab baru — Bebas biaya &amp; aman.
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ALUR KONSULTASI -->
-    <section class="section bg-light" aria-labelledby="alurTitle">
+    <!-- ================================================
+         ALUR KONSULTASI (6 STEP FLOW)
+         ================================================ -->
+    <section class="section" aria-labelledby="alurTitle">
       <div class="container">
         <div class="section-header text-center">
+          <div class="section-tag">Tahapan Pelayanan</div>
           <h2 class="section-title" id="alurTitle">Alur Layanan <span>Konsultasi</span></h2>
-          <p style="color:var(--color-text-secondary);margin-top:var(--space-sm);">Proses yang mudah dan transparan untuk layanan terbaik.</p>
+          <p class="section-desc">Proses pendampingan yang sistematis, transparan, dan terstruktur untuk hasil terbaik.</p>
         </div>
-        <div class="steps-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:var(--space-lg);margin-top:var(--space-xl);">
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">1</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Pengajuan</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Klien mengisi formulir konsultasi online, atau datang langsung ke kantor PUSPAGA.</p>
+
+        <div class="flow-card-grid">
+          
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 01</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">1. Pengajuan Formulir</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Klien melengkapi formulir pendaftaran konsultasi secara online.</p>
           </div>
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">2</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Asesmen Awal</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Petugas akan menanyakan identitas dasar dan menggali secara singkat mengenai masalah yang dihadapi.</p>
+
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 02</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">2. Asesmen Kebutuhan</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Petugas menelaah gambaran awal topik untuk menentukan konselor yang tepat.</p>
           </div>
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">3</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Penjadwalan</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Petugas akan mencocokkan jadwal tenaga ahli/konselor dengan jadwal luang yang Anda miliki.</p>
+
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 03</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">3. Penjadwalan Sesi</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Petugas mengonfirmasi dan menyepakati waktu sesi konsultasi dengan klien.</p>
           </div>
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">4</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Proses Konseling</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Pelaksanaan konseling dengan psikolog atau konselor keluarga baik secara tatap muka maupun online.</p>
+
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 04</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">4. Pelaksanaan Konseling</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Sesi konsultasi dilaksanakan secara aman dengan psikolog/konselor bersertifikat.</p>
           </div>
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">5</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Intervensi/Rujukan</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Pemberian intervensi berupa saran tindakan, atau rujukan ke lembaga/instansi terkait jika diperlukan.</p>
+
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 05</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">5. Intervensi &amp; Rujukan</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Pemberian panduan saran tindakan atau rujukan khusus jika diperlukan.</p>
           </div>
-          <div class="step-card" style="background:white;padding:var(--space-lg);border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.05);position:relative;">
-            <div style="position:absolute;top:-15px;left:20px;background:var(--color-primary);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;">6</div>
-            <h4 style="margin-top:10px;margin-bottom:10px;">Terminasi/Selesai</h4>
-            <p style="color:var(--color-text-secondary);font-size:14px;line-height:1.5;">Kasus ditutup jika tujuan konseling telah tercapai dan keluarga sudah merasa mampu secara mandiri.</p>
+
+          <div class="flow-card">
+            <span class="flow-card-step">TAHAP 06</span>
+            <h4 style="font-size: 18px; margin-bottom: 8px;">6. Evaluasi &amp; Selesai</h4>
+            <p style="color:var(--color-text-secondary); font-size: 14px; line-height: 1.55;">Penutupan sesi setelah tujuan konsultasi tercapai dan keluarga merasa mandiri.</p>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- SECTION PRIVASI -->
-    <section class="section" style="background:white;padding:var(--space-xl) 0;">
+    <!-- ================================================
+         SECTION PRIVASI & KERAHASIAAN
+         ================================================ -->
+    <section class="section" style="background-color: var(--color-bg-alt); padding: var(--space-xl) 0;">
       <div class="container">
-        <div style="background:var(--color-bg);border-radius:16px;padding:var(--space-xl);display:flex;align-items:center;gap:var(--space-lg);max-width:900px;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
-          <div style="width:60px;height:60px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-primary);">
-            <svg width="30" height="30" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        <div class="privacy-card-banner">
+          <div style="width:64px; height:64px; background:var(--color-primary-light); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--color-primary);">
+            <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
           </div>
           <div>
-            <h3 style="font-size:22px;margin-bottom:var(--space-xs);">Privasi Anda Terjamin</h3>
-            <p style="color:var(--color-text-secondary);line-height:1.6;">
-              PUSPAGA memegang teguh asas kerahasiaan. Seluruh data, identitas, dan cerita yang Anda sampaikan kepada tenaga ahli kami akan dilindungi dan tidak akan disebarluaskan tanpa persetujuan tertulis dari Anda.
+            <h3 style="font-size:22px; font-weight:700; margin-bottom:8px; color:var(--color-text);">Jaminan Kerahasiaan Data &amp; Privasi Klien</h3>
+            <p style="color:var(--color-text-secondary); line-height:1.65; font-size:15px; margin:0;">
+              PUSPAGA BAHAGIA Kota Palembang memegang teguh asas profesionalisme dan kerahasiaan. Seluruh cerita, data pribadi, serta identitas yang Anda sampaikan dijamin kerahasiaannya dan tidak akan pernah disebarluaskan tanpa persetujuan Anda.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ SINGKAT -->
-    <section class="section bg-light" aria-labelledby="faqKonsultasiTitle">
+    <!-- ================================================
+         FAQ SINGKAT KONSULTASI
+         ================================================ -->
+    <section class="section" aria-labelledby="faqKonsultasiTitle">
       <div class="container">
         <div class="section-header text-center">
-          <h2 class="section-title" id="faqKonsultasiTitle">Pertanyaan Seputar <span>Konsultasi</span></h2>
+          <div class="section-tag">Pertanyaan Umum</div>
+          <h2 class="section-title" id="faqKonsultasiTitle">Seputar Layanan <span>Konsultasi</span></h2>
         </div>
-        <div class="faq-list" style="max-width:800px;margin:0 auto;" role="list">
+
+        <div class="faq-list" style="max-width:820px; margin:0 auto;" role="list">
+          
           <div class="faq-item" role="listitem">
             <button class="faq-question" aria-expanded="false" id="faq-k1">
-              Apakah konsultasi di PUSPAGA berbayar?
+              Apakah seluruh layanan konsultasi di PUSPAGA berbayar?
               <div class="faq-icon" aria-hidden="true"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
             </button>
-            <div class="faq-answer"><div class="faq-answer-inner">Layanan konsultasi di PUSPAGA 100% gratis, tidak dipungut biaya apapun karena PUSPAGA merupakan fasilitas yang disediakan oleh pemerintah untuk mendukung kesejahteraan keluarga.</div></div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Layanan konsultasi di PUSPAGA BAHAGIA Kota Palembang bersifat <strong>100% gratis</strong> tanpa dipungut biaya apapun. PUSPAGA merupakan layanan resmi pemerintah daerah untuk mendukung kesejahteraan keluarga dan pemenuhan hak anak.
+              </div>
+            </div>
           </div>
+
           <div class="faq-item" role="listitem">
             <button class="faq-question" aria-expanded="false" id="faq-k2">
-              Siapa yang akan menangani konsultasi saya?
+              Siapa yang akan menangani dan mendampingi sesi konsultasi saya?
               <div class="faq-icon" aria-hidden="true"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
             </button>
-            <div class="faq-answer"><div class="faq-answer-inner">Konsultasi Anda akan ditangani oleh tenaga ahli profesional yang berpengalaman di bidangnya, seperti psikolog klinis, psikolog pendidikan, atau konselor keluarga yang bersertifikat.</div></div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Konsultasi Anda ditangani oleh tenaga ahli profesional yang berpengalaman di bidangnya, seperti psikolog klinis, psikolog pendidikan, serta konselor keluarga bersertifikat.
+              </div>
+            </div>
           </div>
+
           <div class="faq-item" role="listitem">
             <button class="faq-question" aria-expanded="false" id="faq-k3">
-              Apakah bisa konsultasi secara online (daring)?
+              Apakah bisa melakukan konsultasi secara online (daring)?
               <div class="faq-icon" aria-hidden="true"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
             </button>
-            <div class="faq-answer"><div class="faq-answer-inner">Ya, sangat bisa. Kami menyediakan opsi konsultasi secara daring (via Zoom atau Google Meet) untuk Anda yang kesulitan datang langsung ke kantor, atau menyesuaikan dengan kenyamanan klien. Petugas akan mengonfirmasi platform yang akan digunakan saat menghubungi Anda.</div></div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Ya, sangat bisa. Kami menyediakan opsi konsultasi secara daring (via Zoom / Google Meet) bagi klien yang memiliki keterbatasan waktu atau jarak untuk datang langsung ke kantor pelayanan PUSPAGA.
+              </div>
+            </div>
           </div>
+
           <div class="faq-item" role="listitem">
             <button class="faq-question" aria-expanded="false" id="faq-k4">
-              Berapa kali saya bisa mengikuti sesi konsultasi?
+              Berapa lama dan berapa sesi konsultasi yang bisa saya dapatkan?
               <div class="faq-icon" aria-hidden="true"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></div>
             </button>
-            <div class="faq-answer"><div class="faq-answer-inner">Jumlah sesi konsultasi tidak dibatasi secara kaku. Proses akan berlangsung sesuai dengan kebutuhan dan hasil asesmen dari psikolog/konselor, hingga permasalahan dapat ditangani dengan baik atau dirujuk jika membutuhkan intervensi lebih lanjut di lembaga lain.</div></div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Jumlah sesi konsultasi disesuaikan dengan kebutuhan dan hasil asesmen dari psikolog/konselor, hingga permasalahan dapat ditangani dengan baik atau dirujuk jika memerlukan intervensi lanjutan.
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- CTA SECTION -->
+    <!-- ================================================
+         CTA BANNER
+         ================================================ -->
     <section class="cta-section section" aria-labelledby="ctaTitle">
       <div class="container">
         <div class="cta-content animate-fadein">
-          <div class="section-tag" style="margin-bottom:var(--space-sm)">Jangan Tunda Lagi</div>
+          <div class="section-tag" style="margin-bottom:var(--space-sm)">Mari Melangkah Bersama</div>
           <h2 id="ctaTitle">Keluarga Anda Berhak Bahagia</h2>
-          <p>Mencari bantuan adalah langkah pertama menuju keluarga yang lebih sehat dan harmonis. Tim kami selalu siap mendampingi Anda — mulai sekarang.</p>
+          <p>Mencari bantuan adalah langkah awal keberanian menuju keluarga yang harmonis dan sejahtera. Tim PUSPAGA selalu siap mendampingi Anda.</p>
           <div class="cta-actions">
-            <a href="https://forms.gle/gKjrG2mGw78oDSBo9" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer" id="ctaFormBtnKonsultasi"
-              aria-label="Isi formulir konsultasi PUSPAGA">
-              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <a href="https://forms.gle/2hRym3JY3AKgmgMZ9" class="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer" id="ctaFormBtnKonsultasi"
+              aria-label="Isi formulir pendaftaran konsultasi PUSPAGA">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" style="margin-right:8px;">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6" />
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 022 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12h6m-6 4h6" />
               </svg>
-              Isi Formulir Konsultasi
+              Ajukan Pendaftaran Konsultasi
             </a>
           </div>
         </div>
